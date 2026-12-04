@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật Chị Nhật Linh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas hiệu ứng cánh hoa và kim tuyến rơi -->
+    <canvas id="petalCanvas"></canvas>
+
+    <div class="scene">
+        <!-- Phong bì / Bìa thiệp bên ngoài -->
+        <div class="card" id="birthdayCard">
+            <!-- Mặt trước của thiệp -->
+            <div class="card-front">
+                <div class="front-border">
+                    <div class="flower-top-left">🌸</div>
+                    <div class="flower-bottom-right">🌹</div>
+                    <span class="subtitle">Gửi tặng chị yêu</span>
+                    <h2 class="front-title">Happy Birthday</h2>
+                    <div class="name-badge">Chị Nhật Linh</div>
+                    <button id="openBtn" class="btn-action">Mở thiệp ✨</button>
+                </div>
+            </div>
+
+            <!-- Mặt trong của thiệp -->
+            <div class="card-inside">
+                <div class="inside-border">
+                    <div class="decor-hearts">✨ 💖 ✨</div>
+                    <h1 class="main-title">Chúc mừng sinh nhật<br>chị Nhật Linh!</h1>
+                    
+                    <p class="message">
+                        Chúc chị yêu của em luôn luôn xinh đẹp, rạng rỡ, hạnh phúc, gặp nhiều may mắn và luôn tràn ngập niềm vui trong cuộc sống!
+                    </p>
+                    <p class="signature">Em yêu chị rất nhiều! ❤️</p>
+
+                    <div class="bottom-icons">
+                        <span>🎈</span>
+                        <span>🎁</span>
+                        <span>🎂</span>
+                    </div>
+
+                    <div class="controls">
+                        <button id="wishBtn" class="btn-wish">Thổi nến & Nhận bất ngờ 🎉</button>
+                        <button id="closeBtn" class="btn-close">Đóng thiệp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

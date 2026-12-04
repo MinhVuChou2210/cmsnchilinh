@@ -1,0 +1,252 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6ee 0%, #ffc2d4 50%, #ffb3c6 100%);
+    font-family: 'Playfair Display', serif;
+    overflow: hidden;
+    position: relative;
+}
+
+#petalCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.scene {
+    perspective: 1500px;
+    z-index: 5;
+    padding: 20px;
+}
+
+.card {
+    width: 360px;
+    height: 500px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 20px 45px rgba(183, 62, 98, 0.25);
+    border-radius: 16px;
+}
+
+.card.is-open {
+    transform: rotateY(-180deg);
+}
+
+.card-front, .card-inside {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 18px;
+    background: #fff9fb;
+}
+
+/* --- MẶT TRƯỚC --- */
+.card-front {
+    background: linear-gradient(145deg, #fff0f5, #ffe0eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.front-border {
+    width: 100%;
+    height: 100%;
+    border: 2px dashed #e57a9b;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+    text-align: center;
+}
+
+.flower-top-left {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.flower-bottom-right {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 2rem;
+    animation: float 3s ease-in-out infinite reverse;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #b54868;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.front-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.4rem;
+    background: linear-gradient(45deg, #c5912c, #f0c96b, #b37e19);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 2px 3px rgba(179, 126, 25, 0.2));
+}
+
+.name-badge {
+    background: linear-gradient(135deg, #ff7597, #ff4d79);
+    color: white;
+    padding: 8px 26px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: 500;
+    box-shadow: 0 6px 15px rgba(255, 77, 121, 0.35);
+    margin-bottom: 35px;
+}
+
+.btn-action {
+    background: #ffffff;
+    color: #d6336c;
+    border: 2px solid #ff85a6;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(214, 51, 108, 0.15);
+}
+
+.btn-action:hover {
+    background: #ff4d79;
+    color: white;
+    border-color: #ff4d79;
+    transform: translateY(-2px);
+}
+
+/* --- MẶT TRONG --- */
+.card-inside {
+    transform: rotateY(180deg);
+    background: radial-gradient(circle at top right, #ffe6ef 0%, #fffafb 60%, #ffe3ec 100%);
+}
+
+.inside-border {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #f4a4be;
+    border-radius: 12px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.decor-hearts {
+    font-size: 1.2rem;
+    letter-spacing: 6px;
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.3rem;
+    line-height: 1.25;
+    background: linear-gradient(45deg, #b8811e, #e5b84b, #9e6b0f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.message {
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #8f2d4c;
+    padding: 0 6px;
+}
+
+.signature {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #c92a5d;
+}
+
+.bottom-icons {
+    font-size: 1.8rem;
+    display: flex;
+    gap: 18px;
+    animation: bounce 2s infinite;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.btn-wish {
+    background: linear-gradient(135deg, #ff6b93, #e63968);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(230, 57, 104, 0.3);
+    transition: transform 0.2s;
+}
+
+.btn-wish:hover {
+    transform: scale(1.03);
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    color: #b5657d;
+    font-family: inherit;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@media (max-width: 400px) {
+    .card {
+        width: 320px;
+        height: 470px;
+    }
+    .main-title {
+        font-size: 2rem;
+    }
+}
